@@ -1,0 +1,414 @@
+/* =========================
+   CONFIGURATION GÉNÉRALE
+   ========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f8f6f0;
+    color: #173e32;
+}
+
+.app {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* =========================
+   HEADER
+   ========================= */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #173e32;
+    padding: 20px 8%;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.logo {
+    color: white;
+    font-size: 30px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin: 0;
+}
+
+.logo span {
+    color: #d97732;
+}
+
+
+/* Navigation */
+
+.navbar ul {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar a {
+    position: relative;
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.navbar a:hover,
+.navbar a.active {
+    color: #d97732;
+}
+
+
+/* Ligne animée sous les liens */
+
+.navbar a:not(.contact-btn)::after {
+    content: "";
+    position: absolute;
+    bottom: -7px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: #d97732;
+    transition: width 0.3s ease;
+}
+
+.navbar a:hover::after,
+.navbar a.active::after {
+    width: 100%;
+}
+
+
+/* Bouton Contact */
+
+.navbar .contact-btn {
+    background-color: #d97732;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.navbar .contact-btn:hover {
+    background-color: #b85e22;
+    color: white;
+    box-shadow: 0 4px 15px rgba(217, 119, 50, 0.3);
+}
+
+
+/* =========================
+   FOOD COMPONENT
+   ========================= */
+
+.food-container {
+    flex: 1;
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+    padding: 50px 25px;
+    text-align: center;
+}
+
+.subtitle {
+    color: #d97732;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.food-container h1 {
+    font-size: clamp(26px, 5vw, 48px);
+    margin-bottom: 15px;
+}
+
+.description {
+    color: #777;
+    font-size: 17px;
+    margin-bottom: 30px;
+}
+
+
+/* =========================
+   GRILLE DES PLATS
+   ========================= */
+
+.food-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 25px;
+}
+
+
+/* =========================
+   CARTES DES PLATS
+   ========================= */
+
+.food-card {
+    background-color: white;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+
+/* La carte se soulève au survol */
+
+.food-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+}
+
+
+/* =========================
+   IMAGES ET ANIMATIONS
+   ========================= */
+
+.food-card img {
+    display: block;
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+
+    transition: transform 0.4s ease,
+                filter 0.4s ease;
+}
+
+
+/* Zoom et luminosité au survol */
+
+.food-card:hover img {
+    transform: scale(1.15);
+    filter: brightness(1.1);
+}
+
+
+/* =========================
+   INFORMATIONS DES PLATS
+   ========================= */
+
+.food-info {
+    position: relative;
+    background-color: white;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.food-info h2 {
+    color: #173e32;
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.food-info p {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    flex: 1;
+}
+
+
+/* Prix */
+
+.food-price {
+    display: block;
+    font-size: 25px;
+    font-weight: bold;
+    color: #d97732;
+    margin-bottom: 18px;
+}
+
+
+/* =========================
+   BOUTON COMMANDER
+   ========================= */
+
+.order-btn {
+    width: 100%;
+    background-color: #173e32;
+    color: white;
+    border: none;
+    padding: 13px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+
+    transition: background-color 0.3s ease,
+                transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.order-btn:hover {
+    background-color: #d97732;
+    box-shadow: 0 5px 15px rgba(217, 119, 50, 0.3);
+}
+
+.order-btn:active {
+    transform: scale(0.95);
+}
+
+
+/* =========================
+   FOOTER
+   ========================= */
+
+.footer {
+    background-color: #173e32;
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+.footer p {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+/* =========================
+   RESPONSIVE - TABLETTE
+   ========================= */
+
+@media (max-width: 992px) {
+
+    .food-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+
+/* Header sur petits écrans */
+
+@media (max-width: 768px) {
+
+    .header {
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px;
+    }
+
+    .navbar ul {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .logo {
+        font-size: 26px;
+    }
+
+    .navbar a {
+        font-size: 14px;
+    }
+}
+
+
+/* =========================
+   RESPONSIVE - TÉLÉPHONE
+   ========================= */
+
+@media (max-width: 600px) {
+
+    .food-container {
+        padding: 25px 12px;
+    }
+
+    .food-container h1 {
+        font-size: 28px;
+    }
+
+    .subtitle {
+        font-size: 11px;
+        letter-spacing: 2px;
+    }
+
+    .description {
+        font-size: 14px;
+        margin-bottom: 20px;
+    }
+
+    .food-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .food-card {
+        border-radius: 12px;
+    }
+
+    .food-card img {
+        height: 120px;
+    }
+
+    .food-info {
+        padding: 12px;
+    }
+
+    .food-info h2 {
+        font-size: 16px;
+    }
+
+    .food-info p {
+        font-size: 12px;
+    }
+
+    .food-price {
+        font-size: 18px;
+    }
+
+    .order-btn {
+        font-size: 12px;
+        padding: 10px 5px;
+    }
+}
+
+
+/* Très petit téléphone */
+
+@media (max-width: 340px) {
+
+    .food-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* Respect des préférences d'accessibilité */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .food-card,
+    .food-card img,
+    .order-btn {
+        transition: none;
+    }
+
+    .food-card:hover,
+    .food-card:hover img {
+        transform: none;
+    }
+}
